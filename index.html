@@ -978,8 +978,8 @@ function shareInstagram() {
 }
 function toast(m) { $('toast').textContent = '✓ ' + m; $('toast').hidden = false; }
 
-// Donation links: Korean visitors get Toss, everyone else Buy Me a Coffee. Empty = button hidden for that group.
-const COFFEE_TOSS = '';  // e.g. https://toss.me/아이디
+// Donation links: Korean visitors get KakaoPay, everyone else Buy Me a Coffee. Empty = button hidden for that group.
+const COFFEE_TOSS = 'https://qr.kakaopay.com/FPoTpzPGd'; // KakaoPay send code (Toss ID is gone)
 const COFFEE_BMC = 'https://buymeacoffee.com/dltkdals19m';
 const coffeeURL = () => lang === 'ko' ? COFFEE_TOSS : COFFEE_BMC;
 
