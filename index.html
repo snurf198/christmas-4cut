@@ -239,6 +239,7 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
         <button class="btn" id="saveBtn">⬇ <span id="saveLabel"></span></button>
         <button class="btn ig" id="igBtn"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg><span data-t="ig"></span></button>
         <button class="btn alt" id="shareBtn" hidden>⬆ <span data-t="share"></span></button>
+        <button class="btn alt" id="inviteBtn">🔗 <span data-t="invite"></span></button>
         <button class="btn alt" id="againBtn">↺ <span data-t="again"></span></button>
       </div>
       <p class="longpress" data-t="longpress"></p>
@@ -277,6 +278,11 @@ const TX = {
   ready:    ['크리스마스 네컷이 완성됐어요', 'Your Christmas 4-cut is ready', 'クリスマス4カットが完成しました', '圣诞四格照片完成啦'],
   save:     ['저장하기', 'Save photo', '写真を保存', '保存照片'],
   ig:       ['인스타그램 공유', 'Share to Instagram', 'インスタに共有', '分享到 Instagram'],
+  igHint:   ['주소를 복사했어요. 스토리에서 🔗 링크 스티커를 누르고 붙여넣어 주세요', 'Link copied: add it with the 🔗 link sticker in your Story', 'リンクをコピーしました。ストーリーの🔗リンクスタンプで貼り付けてね', '链接已复制，在快拍里用 🔗 链接贴纸粘贴'],
+  invite:   ['친구에게 링크 보내기', 'Send link to friends', '友だちにリンクを送る', '把链接发给朋友'],
+  inviteText:['🎄 크리스마스 인생네컷 같이 찍자!', "🎄 Let's take Christmas photo booth pics together!", '🎄 一緒にクリスマス4カット撮ろう！', '🎄 一起来拍圣诞四格吧！'],
+  shareText:['🎄 크리스마스 인생네컷에서 찍었어요', '🎄 Made with Christmas 4-Cut', '🎄 クリスマス4カットで撮ったよ', '🎄 用圣诞四格拍的'],
+  copied:   ['링크를 복사했어요', 'Link copied', 'リンクをコピーしました', '链接已复制'],
   igDesktop:['스토리용 사진을 저장했어요. 휴대폰에서 인스타그램에 올려주세요', 'Story image saved. Post it to Instagram from your phone', 'ストーリー用の画像を保存しました。スマホからインスタに投稿してください', '已保存快拍图片，请用手机发到 Instagram'],
   saveShare:['사진 저장 · 공유', 'Save · Share', '保存・共有', '保存 · 分享'],
   share:    ['공유', 'Share', '共有', '分享'],
@@ -929,12 +935,9 @@ function storyImage(theme, strip) {
   const rand = seeded(7);
   for (let i = 0; i < 160; i++) { x.fillStyle = rgba(theme.flake, .15 + rand() * .3); x.beginPath(); x.arc(rand() * W, rand() * Hh, 1.5 + rand() * 2.5, 0, 7); x.fill(); }
   for (const [sx, sy, r] of [[.1, .06, 34], [.88, .1, 44], [.14, .88, 26], [.9, .84, 30]]) sparkle(x, W * sx, Hh * sy, r, 1);
-  const boxH = Hh - 360, sc = Math.min((W - 140) / strip.width, boxH / strip.height), sw = strip.width * sc, sh = strip.height * sc;
+  const boxH = Hh - 240, sc = Math.min((W - 140) / strip.width, boxH / strip.height), sw = strip.width * sc, sh = strip.height * sc;
   x.save(); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 40; x.shadowOffsetY = 12;
   x.drawImage(strip, (W - sw) / 2, 120 + (boxH - sh) / 2, sw, sh); x.restore();
-  x.textAlign = 'center'; x.fillStyle = theme.ink;
-  x.font = "italic 700 40px 'Playfair Display', Georgia, serif"; x.fillText('Make yours ✨', W / 2, Hh - 150);
-  x.font = "800 34px Unbounded, sans-serif"; x.letterSpacing = '2px'; x.fillText('snurf198.github.io', W / 2, Hh - 90); x.letterSpacing = '0px';
   return c;
 }
 let storyBlob = null;
@@ -949,18 +952,27 @@ const stripFile = () => new File([stripBlob], `christmas-4cut-${Date.now()}.png`
 const canShareFiles = () => { try { return !!navigator.canShare && navigator.canShare({ files: [new File([new Blob()], 'x.png', { type: 'image/png' })] }); } catch (e) { return false; } };
 const isMobileShare = () => canShareFiles() && matchMedia('(pointer: coarse)').matches;
 async function share() {
-  try { await navigator.share({ files: [stripFile()], title: 'Christmas 4-Cut' }); toast(t('saved')); } catch (e) { /* user closed the sheet */ }
+  try { await navigator.share({ files: [stripFile()], title: 'Christmas 4-Cut', text: `${t('shareText')} ${SITE}` }); toast(t('saved')); } catch (e) { /* user closed the sheet */ }
 }
 function save() {
   if (!stripBlob) return;
   if (isMobileShare()) return share(); // phones: share sheet has "Save Image" → goes straight to the photo gallery
   const a = document.createElement('a'); a.href = stripURL; a.download = stripFile().name; a.click(); toast(t('saved'));
 }
+const SITE = 'https://snurf198.github.io/christmas-4cut/';
+const copyLink = () => navigator.clipboard && navigator.clipboard.writeText(SITE).catch(() => {});
+function invite() {
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) return navigator.share({ title: 'Christmas 4-Cut', text: t('inviteText'), url: SITE }).catch(() => {});
+  copyLink(); toast(t('copied'));
+}
 function shareInstagram() {
   if (!storyBlob) return;
   const file = new File([storyBlob], `christmas-4cut-story-${Date.now()}.png`, { type: 'image/png' });
   // ponytail: no web API posts to Instagram directly; the phone share sheet lists Instagram (Story/Feed/DM)
-  if (isMobileShare()) return navigator.share({ files: [file] }).catch(() => {});
+  if (isMobileShare()) {
+    copyLink(); toast(t('igHint')); // pasted into Instagram's link sticker, so viewers can tap through
+    return navigator.share({ files: [file] }).catch(() => {});
+  }
   const a = document.createElement('a'), u = URL.createObjectURL(storyBlob); a.href = u; a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
   toast(t('igDesktop'));
 }
@@ -985,7 +997,7 @@ function init() {
   $('plus').onclick = () => { if (!state.busy && state.people < 6) { state.people++; newPose(); applyLang(); } };
   $('newPoseBtn').onclick = () => newPose();
   $('shootBtn').onclick = shoot;
-  $('saveBtn').onclick = save; $('igBtn').onclick = shareInstagram; $('shareBtn').onclick = share;
+  $('saveBtn').onclick = save; $('igBtn').onclick = shareInstagram; $('inviteBtn').onclick = invite; $('shareBtn').onclick = share;
   $('againBtn').onclick = () => { state.photos = []; show('setup'); };
   addEventListener('keydown', e => {
     if (state.stage !== 'shoot') return;
