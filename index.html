@@ -180,7 +180,10 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
   .bow { width: 92px; height: 58px; }
   .poseline .v { font-size: 15px; }
   .result-body { flex-direction: column; gap: 14px; }
-  #stripImg { max-height: calc(100dvh - var(--townH) * .35 - 440px); }
+  /* phones: let the result screen scroll instead of squeezing the strip into the headline */
+  #result { padding-bottom: calc(var(--townH) * .7 + env(safe-area-inset-bottom)); }
+  .result-body { flex: none; }
+  #stripImg { max-height: 52dvh; }
   .themes { gap: 10px; } .theme i { width: 40px; height: 40px; }
   .frame-wrap { margin-top: 20px; }
 }
@@ -242,8 +245,8 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
         <button class="btn alt" id="inviteBtn">🔗 <span data-t="invite"></span></button>
         <button class="btn alt" id="againBtn">↺ <span data-t="again"></span></button>
       </div>
-      <p class="longpress" data-t="longpress"></p>
       <a class="coffee" id="coffeeBtn" target="_blank" rel="noopener" hidden><span data-t="coffee"></span></a>
+      <p class="longpress" data-t="longpress"></p>
     </div>
   </div>
 </section>
