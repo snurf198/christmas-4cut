@@ -320,6 +320,8 @@ const HANT = {
 };
 const HT = s => lang === 'zht' ? (HANT[s] ?? s) : s;
 function detectLang() {
+  const q = new URLSearchParams(location.search).get('lang'); // shared links like ?lang=ja open in that language
+  if (q && LANGS[q]) return q;
   const saved = localStorage.getItem('lang');
   if (saved && LANGS[saved]) return saved;
   const p = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
