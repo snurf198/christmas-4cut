@@ -865,7 +865,7 @@ async function shoot() {
   sfx('shutter'); const fl = $('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
   await new Promise(r => setTimeout(r, 800));
   state.busy = false; $('shootBtn').disabled = false; $('newPoseBtn').disabled = false; renderProgress(); applyLang();
-  if (state.photos.length >= 4) { sfx('done'); show('result'); } else newPose();
+  if (state.photos.length >= 4) { sfx('done'); track('complete-' + state.people, `4-cut done (${state.people} people)`); show('result'); } else newPose();
 }
 
 // ───────────────────────── strip (final 4-cut, 600×2060 @2x) ─────────────────────────
@@ -980,7 +980,10 @@ const isMobileShare = () => canShareFiles() && matchMedia('(pointer: coarse)').m
 async function share() {
   try { await navigator.share({ files: [stripFile()], title: 'Christmas 4-Cut', text: `${t('shareText')} ${SITE}` }); toast(t('saved')); } catch (e) { /* user closed the sheet */ }
 }
+// Action counts in GoatCounter (no cookies, nothing about the photos is sent)
+const track = (name, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title: title || name, event: true }); } catch (e) {} };
 function save() {
+  track('save', 'Save photo');
   if (!stripBlob) return;
   if (isMobileShare()) return share(); // phones: share sheet has "Save Image" → goes straight to the photo gallery
   const a = document.createElement('a'); a.href = stripURL; a.download = stripFile().name; a.click(); toast(t('saved'));
@@ -988,10 +991,12 @@ function save() {
 const SITE = 'https://snurf198.github.io/christmas-4cut/';
 const copyLink = () => navigator.clipboard && navigator.clipboard.writeText(SITE).catch(() => {});
 function invite() {
+  track('invite', 'Send link to friends');
   if (navigator.share && matchMedia('(pointer: coarse)').matches) return navigator.share({ title: 'Christmas 4-Cut', text: t('inviteText'), url: SITE }).catch(() => {});
   copyLink(); toast(t('copied'));
 }
 function shareInstagram() {
+  track('instagram', 'Share to Instagram');
   if (!storyBlob) return;
   const file = new File([storyBlob], `christmas-4cut-story-${Date.now()}.png`, { type: 'image/png' });
   // ponytail: no web API posts to Instagram directly; the phone share sheet lists Instagram (Story/Feed/DM)
@@ -1017,7 +1022,8 @@ function init() {
   sel.value = lang; sel.onchange = () => { lang = sel.value; localStorage.setItem('lang', lang); applyLang(); };
   const sp = $('spk1').getContext('2d'); sparkle(sp, 96, 60, 56, 1); sparkle(sp, 36, 120, 26, .9);
   const bw = $('bow1').getContext('2d'); bow(bw, 12, 6, 240, 150);
-  $('startBtn').onclick = () => { state.photos = []; show('shoot'); };
+  $('startBtn').onclick = () => { state.photos = []; track('start', 'Start shooting'); show('shoot'); };
+  $('coffeeBtn').addEventListener('click', () => track('coffee-' + lang, 'Coffee button'));
   $('backBtn').onclick = () => { if (!state.busy) show('setup'); };
   $('minus').onclick = () => { if (!state.busy && state.people > 1) { state.people--; newPose(); applyLang(); } };
   $('plus').onclick = () => { if (!state.busy && state.people < 6) { state.people++; newPose(); applyLang(); } };
@@ -1037,5 +1043,6 @@ function init() {
 // fonts first, so canvas text (strip) uses them
 (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(init);
 </script>
+<script data-goatcounter="https://christmas4cut.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
