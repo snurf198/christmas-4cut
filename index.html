@@ -130,7 +130,7 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
 #result .headline { font-size: clamp(30px, 7vw, 54px); margin-top: 8px; }
 #result .done-msg { font-weight: 700; font-size: 18px; margin: 0; }
 .result-body { display: flex; gap: 40px; align-items: center; justify-content: center; flex: 1; min-height: 0; width: 100%; }
-#stripImg { height: 100%; max-height: calc(100dvh - var(--townH) * .35 - 150px); min-height: 260px; width: auto; border-radius: 6px;
+#stripImg { height: auto; max-height: calc(100dvh - var(--townH) - 190px); width: auto; max-width: 100%; border-radius: 6px;
   box-shadow: 0 12px 26px rgba(42,0,6,.7); -webkit-touch-callout: default; }
 .side { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .themes { display: flex; gap: 14px; padding: 10px 16px; border-radius: 20px; background: rgba(58,6,16,.6); }
@@ -163,7 +163,7 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
   .bow { width: 92px; height: 58px; }
   .poseline .v { font-size: 15px; }
   .result-body { flex-direction: column; gap: 14px; }
-  #stripImg { max-height: calc(100dvh - var(--townH) * .35 - 360px); }
+  #stripImg { max-height: calc(100dvh - var(--townH) * .35 - 440px); }
   .themes { gap: 10px; } .theme i { width: 40px; height: 40px; }
   .frame-wrap { margin-top: 20px; }
 }
@@ -214,6 +214,7 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
     <img id="stripImg" alt="Christmas 4-cut">
     <div class="side">
       <p class="done-msg" data-t="ready"></p>
+      <div class="themes" id="frames"></div>
       <div class="themes" id="themes"></div>
       <div class="toast" id="toast" hidden></div>
       <div class="actions">
@@ -724,7 +725,7 @@ function sfx(kind) {
 
 // ───────────────────────── app state + screens ─────────────────────────
 const $ = id => document.getElementById(id);
-const state = { people: 2, photos: [], pose: null, busy: false, stage: 'setup', theme: 0 };
+const state = { people: 2, photos: [], pose: null, busy: false, stage: 'setup', theme: 0, frame: 0 };
 function show(stage) {
   state.stage = stage;
   for (const s of ['setup', 'shoot', 'result']) $(s).classList.toggle('hidden', s !== stage);
@@ -740,7 +741,7 @@ function applyLang() {
   $('peopleLabel').textContent = lang === 'en' ? state.people : state.people + t('person');
   $('shootLabel').textContent = state.busy ? t('wait') : t('shoot');
   $('saveLabel').textContent = isMobileShare() ? t('saveShare') : t('save');
-  renderThemes();
+  renderThemes(); renderFrames();
   const cu = coffeeURL(); $('coffeeBtn').hidden = !cu; if (cu) $('coffeeBtn').href = cu;
 }
 function renderChips() {
@@ -821,33 +822,54 @@ const THEMES = [
   { id: 'cream', names: ['스노우 크림', 'Snow Cream', 'スノークリーム', '雪白奶油'], bg: ['#FBF4E6', '#EFE1C8'], ink: '#9E1020', flake: '#C9B79A', border: '#FFFFFF', curtain: false },
   { id: 'night', names: ['미드나잇', 'Midnight', 'ミッドナイト', '午夜蓝'], bg: ['#1B2D5C', '#0A1328'], ink: '#F7E9CC', flake: '#FFFFFF', border: '#FFFFFF', curtain: false },
 ];
-function drawStrip(theme, photos) {
-  const W = 600, Hh = 2060, S = 2, c = document.createElement('canvas'); c.width = W * S; c.height = Hh * S;
+const FRAMES = [
+  { id: 'classic', icon: '🎄', names: ['클래식', 'Classic', 'クラシック', '经典'] },
+  { id: 'gift', icon: '🎁', names: ['선물 리본', 'Gift Ribbon', 'ギフトリボン', '礼物丝带'] },
+  { id: 'snow', icon: '❄️', names: ['눈꽃', 'Snowflake', 'スノー', '雪花'] },
+  { id: 'grid', icon: '▦', names: ['2×2 카드', '2×2 Card', '2×2 カード', '2×2 卡片'] },
+];
+/** The final 4-cut. theme = colours, frame = layout + decoration (strip 600×2060 or 2×2 card 1100×1190), @2x. */
+function drawStrip(theme, photos, frame) {
+  const grid = frame.id === 'grid', W = grid ? 1100 : 600, Hh = grid ? 1190 : 2060, S = 2, c = document.createElement('canvas'); c.width = W * S; c.height = Hh * S;
   const x = c.getContext('2d'); x.scale(S, S);
+  const slots = [0, 1, 2, 3].map(i => grid ? [46 + (i % 2) * 516, 232 + Math.floor(i / 2) * 396, 492, 372] : [34, 230 + i * 418, 532, 402]);
   let g = x.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, theme.bg[0]); g.addColorStop(1, theme.bg[1]); x.fillStyle = g; x.fillRect(0, 0, W, Hh);
   if (theme.curtain) for (let fx = 0; fx < W; fx += 40) { g = x.createLinearGradient(fx, 0, fx + 40, 0);
     g.addColorStop(0, 'rgba(0,0,0,.22)'); g.addColorStop(.5, 'rgba(255,255,255,.05)'); g.addColorStop(1, 'rgba(0,0,0,.22)'); x.fillStyle = g; x.fillRect(fx, 0, 40, Hh); }
   const rand = seeded(42);
-  for (let i = 0; i < 110; i++) { x.fillStyle = rgba(theme.flake, .15 + rand() * .25); x.beginPath(); x.arc(rand() * W, rand() * Hh, 1 + rand() * 1.4, 0, 7); x.fill(); }
-  for (const [sx, sy, r] of [[.1, .035, 18], [.9, .05, 24], [.82, .02, 10], [.16, .075, 9]]) sparkle(x, W * sx, Hh * sy, r, 1);
+  for (let i = 0, n = Math.round(110 * W * Hh / (600 * 2060)); i < n; i++) { x.fillStyle = rgba(theme.flake, .15 + rand() * .25); x.beginPath(); x.arc(rand() * W, rand() * Hh, 1 + rand() * 1.4, 0, 7); x.fill(); }
+  if (frame.id === 'snow') for (let i = 0; i < (grid ? 34 : 40); i++) snowflake(x, rand() * W, rand() * Hh, 12 + rand() * 18, rgba(theme.flake, .4 + rand() * .3));
+  if (frame.id === 'gift') { holly(x, 78, 118, 34); holly(x, W - 78, 118, 34); }
+  else for (const [sx, sy, r] of [[.1, 72, 18], [.9, 103, 24], [.82, 41, 10], [.16, 154, 9]]) sparkle(x, W * sx, sy, r, 1);
   x.strokeStyle = rgba(theme.ink, .5); x.lineWidth = 1.5; x.beginPath(); x.roundRect(14, 14, W - 28, Hh - 28, 12); x.stroke();
   // headline + badge
   const head = theme.curtain || theme.id === 'night' ? '#FFFFFF' : theme.ink;
   x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = head; x.shadowColor = 'rgba(42,0,6,.6)'; x.shadowBlur = 6; x.shadowOffsetY = 3;
   x.font = "800 46px Unbounded, sans-serif"; x.letterSpacing = '3px';
-  x.fillText('MERRY', W / 2, 100); x.fillText('CHRISTMAS', W / 2, 158);
+  if (grid) x.fillText('MERRY CHRISTMAS', W / 2, 140); else { x.fillText('MERRY', W / 2, 100); x.fillText('CHRISTMAS', W / 2, 158); }
   x.shadowColor = 'transparent'; x.letterSpacing = '0px';
+  const badge = { snow: 'Let it snow', gift: "Season's Greetings" }[frame.id] || 'Happy Holidays';
   x.fillStyle = theme.ink; x.strokeStyle = theme.ink; x.font = "italic 700 17px 'Playfair Display', Georgia, serif";
-  x.fillText('Happy Holidays', W / 2, 196);
-  x.lineWidth = 1.2; x.beginPath(); x.ellipse(W / 2, 190, 76, 15, 0, 0, 7); x.stroke();
-  x.lineWidth = 1; x.globalAlpha = .7; x.beginPath(); x.moveTo(44, 190); x.lineTo(W / 2 - 80, 190); x.moveTo(W / 2 + 80, 190); x.lineTo(W - 44, 190); x.stroke(); x.globalAlpha = 1;
+  const rx = x.measureText(badge).width / 2 + 22;
+  x.fillText(badge, W / 2, 196);
+  x.lineWidth = 1.2; x.beginPath(); x.ellipse(W / 2, 190, rx, 15, 0, 0, 7); x.stroke();
+  x.lineWidth = 1; x.globalAlpha = .7; x.beginPath(); x.moveTo(44, 190); x.lineTo(W / 2 - rx - 4, 190); x.moveTo(W / 2 + rx + 4, 190); x.lineTo(W - 44, 190); x.stroke(); x.globalAlpha = 1;
   for (const dx of [44, W - 44]) { x.beginPath(); x.arc(dx, 190, 2.5, 0, 7); x.fill(); }
   // photos
+  const b = frame.id === 'gift' ? 11 : 6;
   for (let i = 0; i < 4; i++) {
-    const px = 34, py = 230 + i * 418, pw = 532, ph = 402;
+    const [px, py, pw, ph] = slots[i];
+    if (frame.id === 'snow') { x.fillStyle = theme.border; // scalloped edge, like a paper doily
+      for (let t = 0; t < pw; t += 14) for (const yy of [py, py + ph]) { x.beginPath(); x.arc(px + t + 7, yy, 7, 0, 7); x.fill(); }
+      for (let t = 0; t < ph; t += 14) for (const xx of [px, px + pw]) { x.beginPath(); x.arc(xx, py + t + 7, 7, 0, 7); x.fill(); } }
     x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 16; x.shadowOffsetY = 4; x.fillStyle = theme.border; x.beginPath(); x.roundRect(px, py, pw, ph, 7); x.fill(); x.restore();
-    x.save(); x.beginPath(); x.roundRect(px + 6, py + 6, 520, 390, 4); x.clip(); x.fillStyle = 'rgba(0,0,0,.2)'; x.fillRect(px + 6, py + 6, 520, 390);
-    if (photos[i]) x.drawImage(photos[i], px + 6, py + 6, 520, 390); x.restore();
+    if (frame.id === 'gift') { // candy-cane stripes on the border
+      x.save(); x.beginPath(); x.roundRect(px, py, pw, ph, 7); x.clip(); x.fillStyle = '#C41C33';
+      for (let t = -ph; t < pw; t += 26) { x.beginPath(); x.moveTo(px + t, py + ph); x.lineTo(px + t + 12, py + ph); x.lineTo(px + t + 12 + ph, py); x.lineTo(px + t + ph, py); x.fill(); }
+      x.restore(); }
+    x.save(); x.beginPath(); x.roundRect(px + b, py + b, pw - 2 * b, ph - 2 * b, 4); x.clip(); x.fillStyle = 'rgba(0,0,0,.2)'; x.fillRect(px + b, py + b, pw - 2 * b, ph - 2 * b);
+    if (photos[i]) x.drawImage(photos[i], px + b, py + b, pw - 2 * b, ph - 2 * b); x.restore();
+    if (frame.id === 'gift') bow(x, px + pw / 2 - 46, py - 30, 92, 58);
   }
   // lit-town footer on a green street band
   x.save(); x.beginPath(); x.rect(0, Hh - 174, W, 104); x.clip(); town(x, W, Hh - 70, 99); x.restore();
@@ -868,8 +890,17 @@ function renderThemes() {
     $('themes').append(b);
   });
 }
+function renderFrames() {
+  $('frames').innerHTML = '';
+  FRAMES.forEach((fr, i) => {
+    const b = document.createElement('button'); b.className = 'theme' + (i === state.frame ? ' on' : '');
+    b.innerHTML = `<i style="background:rgba(255,255,255,.16);font-size:20px">${fr.icon}</i>${fr.names[LI[lang]]}`;
+    b.onclick = () => { state.frame = i; renderFrames(); renderResult(); };
+    $('frames').append(b);
+  });
+}
 function renderResult() {
-  const c = drawStrip(THEMES[state.theme], state.photos);
+  const c = drawStrip(THEMES[state.theme], state.photos, FRAMES[state.frame]);
   c.toBlob(b => { stripBlob = b; if (stripURL) URL.revokeObjectURL(stripURL); stripURL = URL.createObjectURL(b); $('stripImg').src = stripURL; }, 'image/png');
   $('toast').hidden = true; $('shareBtn').hidden = !(canShareFiles() && !isMobileShare());
 }
