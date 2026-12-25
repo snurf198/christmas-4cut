@@ -982,9 +982,14 @@ async function share() {
 }
 // Action counts in GoatCounter (no cookies, nothing about the photos is sent)
 const track = (name, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title: title || name, event: true }); } catch (e) {} };
+// In-app browsers (KakaoTalk, Instagram, LINE…) can't download blob files: "unsupported file type".
+const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp|Daum/i.test(navigator.userAgent);
+// KakaoTalk can hand the page to the phone's real browser (Safari/Chrome), where camera + saving work
+if (/KAKAOTALK/i.test(navigator.userAgent)) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
 function save() {
   track('save', 'Save photo');
   if (!stripBlob) return;
+  if (inApp && !isMobileShare()) return toast(t('longpress')); // only long-press works there
   if (isMobileShare()) return share(); // phones: share sheet has "Save Image" → goes straight to the photo gallery
   const a = document.createElement('a'); a.href = stripURL; a.download = stripFile().name; a.click(); toast(t('saved'));
 }
