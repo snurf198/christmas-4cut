@@ -74,13 +74,13 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
 .sparkle { position: absolute; pointer-events: none; }
 
 /* setup */
-#setup { justify-content: center; text-align: center; padding-bottom: calc(var(--townH) * .75 + env(safe-area-inset-bottom)); }
-#setup .icon { width: 84px; height: 84px; border-radius: 22%; box-shadow: 0 8px 20px rgba(58,0,8,.5); }
+#setup { justify-content: flex-start; text-align: center; padding-bottom: calc(var(--townH) * .75 + env(safe-area-inset-bottom)); }
+#setup .icon { margin-top: auto; width: 84px; height: 84px; border-radius: 22%; box-shadow: 0 8px 20px rgba(58,0,8,.5); }
 #setup .head-wrap { position: relative; margin-top: 18px; }
 #setup .head-wrap .headline { font-size: clamp(24px, 6.4vw, 46px); }
 #setup .sub { font-size: clamp(15px, 3.8vw, 19px); font-weight: 600; line-height: 1.6; margin: 14px 0 0; white-space: pre-line; }
 #setup .q { font-size: 16px; font-weight: 600; opacity: .85; margin: 12px 0 16px; }
-#setup .hint { font-size: 13px; opacity: .6; margin-top: 14px; white-space: pre-line; }
+#setup .hint { margin-bottom: auto; font-size: 13px; opacity: .6; margin-top: 14px; white-space: pre-line; }
 .chips { display: grid; grid-template-columns: repeat(6, 88px); gap: 14px; justify-content: center; }
 .chip { position: relative; width: 88px; height: 104px; border-radius: 22px; border: none; cursor: pointer; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: rgba(255,246,227,.85);
@@ -110,7 +110,7 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
   border: 1px solid rgba(255,246,227,.5); background: rgba(255,255,255,.14); font-weight: 800; }
 .stepper button { background: none; border: none; font-size: 20px; cursor: pointer; padding: 0 4px; }
 .stepper span { min-width: 36px; text-align: center; }
-.frame-wrap { position: relative; width: min(100%, 880px, calc((100dvh - var(--townH) * .35 - 300px) * 4 / 3)); margin-top: 26px; flex-shrink: 0; }
+.frame-wrap { position: relative; width: min(100%, 880px, calc((100dvh - var(--townH) * .35 - 350px) * 4 / 3)); margin-top: 26px; flex-shrink: 0; }
 .frame { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #000;
   box-shadow: 0 12px 30px rgba(42,0,6,.7), 0 0 30px rgba(243,207,122,.18); }
 .frame::after { content: ''; position: absolute; inset: 0; border-radius: 14px; border: 4px solid var(--cream); pointer-events: none;
@@ -173,9 +173,51 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
 .intro-text .a { font-size: clamp(18px, 4.5vmin, 40px); } .intro-text .b { font-size: clamp(22px, 6vmin, 54px); margin-top: .2em; }
 .intro-text .c { font-family: var(--ui); font-size: 14px; opacity: .7; letter-spacing: .15em; margin-top: 1.6em; }
 
+/* style switch, shooting modes, face add-ons */
+.vibe { display: inline-flex; margin-top: 14px; padding: 4px; border-radius: 999px; background: rgba(58,6,16,.55); border: 1px solid rgba(255,246,227,.4); }
+.vibe button { border: none; background: none; cursor: pointer; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 14px; opacity: .7; }
+.vibe button.on { opacity: 1; background: var(--cream); color: var(--wine); }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 520px; margin-top: 16px; }
+.mode { border: none; cursor: pointer; border-radius: 18px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1.4px rgba(255,255,255,.4); color: rgba(255,246,227,.85); }
+.mode b { font-size: 24px; line-height: 1.1; } .mode span { font-size: 13px; font-weight: 800; } .mode small { font-size: 10.5px; opacity: .75; line-height: 1.3; }
+.mode.on { color: #fff; background: linear-gradient(135deg, #EE4A5F, #C21A31 55%, #8F0A1D); box-shadow: inset 0 0 0 2.2px var(--cream), 0 0 14px rgba(243,207,122,.5); }
+.deco { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.deco .k { font-size: 13px; font-weight: 800; opacity: .8; margin-right: 2px; }
+.deco button { width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer; font-size: 22px; line-height: 1; padding: 0;
+  background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1.2px rgba(255,255,255,.4); }
+.deco button.on { background: var(--cream); box-shadow: inset 0 0 0 2.5px var(--gold), 0 0 10px rgba(243,207,122,.7); }
+.deco .st { font-size: 12px; opacity: .75; flex-basis: 100%; text-align: center; min-height: 1em; }
+#decoCanvas { transform: scaleX(-1); pointer-events: none; }
+.frame.rear video, .frame.rear #decoCanvas { transform: none; }
+
+/* kitsch: bubblegum pink, ink outlines, hard sticker shadows */
+html.kitsch, html.kitsch body { background: #FF9ACB; color: #2B1B3D; }
+.kitsch .headline { color: #fff; text-shadow: 3px 3px 0 #2B1B3D, -1.5px -1.5px 0 #2B1B3D, 1.5px -1.5px 0 #2B1B3D, -1.5px 1.5px 0 #2B1B3D, 1.5px 1.5px 0 #2B1B3D; }
+.kitsch .btn { background: linear-gradient(#FF5FA8, #FF2E8B); border: 2.5px solid #2B1B3D; box-shadow: 4px 4px 0 #2B1B3D; color: #fff; }
+.kitsch .btn.alt { background: #fff; color: #2B1B3D; }
+.kitsch .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #2B1B3D; }
+.kitsch .btn.ig { background: linear-gradient(45deg, #F9A63A, #E1306C 50%, #8A3AB9); }
+.kitsch .chip, .kitsch .mode, .kitsch .deco button { background: #fff; color: #2B1B3D; box-shadow: inset 0 0 0 2px #2B1B3D, 3px 3px 0 #2B1B3D; }
+.kitsch .chip::before, .kitsch .chip::after { display: none; }
+.kitsch .chip.on, .kitsch .mode.on, .kitsch .deco button.on { background: #C9F23A; color: #2B1B3D; box-shadow: inset 0 0 0 2.5px #2B1B3D, 3px 3px 0 #2B1B3D; }
+.kitsch .vibe, .kitsch .lang select, .kitsch .themes { background: rgba(255,255,255,.8); border: 2px solid #2B1B3D; color: #2B1B3D; }
+.kitsch .vibe button.on { background: #2B1B3D; color: #fff; }
+.kitsch .badge .rule, .kitsch .badge .rule::before { background: #2B1B3D; } .kitsch .badge .word { border-color: #2B1B3D; }
+.kitsch .progress, .kitsch .toast { background: #fff; border: 2px solid #2B1B3D; box-shadow: 3px 3px 0 #2B1B3D; }
+.kitsch .slot { background: rgba(43,27,61,.12); } .kitsch .slot.done { background: #2B1B3D; } .kitsch .slot div { color: rgba(43,27,61,.45); }
+.kitsch .frame { box-shadow: 6px 6px 0 #2B1B3D; } .kitsch .frame::after { border-color: #fff; box-shadow: inset 0 0 0 3px #2B1B3D; }
+.kitsch .bow { display: none; } .kitsch .poseline .k { color: #E0187A; }
+.kitsch .theme.on i { box-shadow: inset 0 0 0 3px #2B1B3D, 0 0 0 2px #fff; }
+.kitsch .coffee { border: 2px solid #2B1B3D; box-shadow: 3px 3px 0 #2B1B3D; }
+.kitsch #stripImg { box-shadow: 6px 6px 0 #2B1B3D; }
+
 @media (max-width: 699px) {
+  #setup .icon { width: 60px; height: 60px; }
+  .modes { gap: 8px; } .mode small { font-size: 10px; }
+  .deco { gap: 5px; } .deco button { width: 36px; height: 36px; font-size: 19px; } .deco .k { font-size: 12px; }
   .chips { grid-template-columns: repeat(3, 92px); }
-  .chip { width: 92px; height: 88px; }
+  .chip { width: 92px; height: 74px; } .chip b { font-size: 26px; }
   .btn { font-size: 17px; padding: 13px 24px; } .btn.alt { font-size: 15px; padding: 11px 16px; }
   .bow { width: 92px; height: 58px; }
   .poseline .v { font-size: 15px; }
@@ -196,9 +238,11 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
 <section id="setup" class="screen hidden">
   <div class="lang"><select id="langSel" aria-label="Language"></select></div>
   <img class="icon" src="icon.png" alt="">
+  <div class="vibe" id="vibeSel"></div>
   <div class="head-wrap"><h1 class="headline" id="welcome"></h1><canvas class="sparkle" id="spk1" width="160" height="160" style="width:64px;height:64px;right:-30px;top:-40px"></canvas></div>
   <p class="sub" data-t="sub"></p>
-  <div class="badge" style="margin-top:26px"><span class="rule l"></span><span class="word" style="font-size:20px">How many?</span><span class="rule r"></span></div>
+  <div class="modes" id="modes"></div>
+  <div class="badge" style="margin-top:20px"><span class="rule l"></span><span class="word" style="font-size:20px">How many?</span><span class="rule r"></span></div>
   <p class="q" data-t="howMany"></p>
   <div class="chips" id="chips"></div>
   <button class="btn" id="startBtn" style="margin-top:30px"><svg viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg><span data-t="start"></span></button>
@@ -215,12 +259,14 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
     <canvas class="bow" id="bow1" width="264" height="168"></canvas>
     <div class="frame" id="frame">
       <video id="video" autoplay playsinline muted></video>
+      <canvas id="decoCanvas"></canvas>
       <canvas id="poseCanvas"></canvas>
       <div class="msg" id="camMsg" hidden><div></div></div>
       <div class="count" id="count"></div>
       <div class="flash" id="flash"></div>
     </div>
   </div>
+  <div class="deco" id="deco"></div>
   <div class="poseline"><span class="k">✨ <span data-t="pose"></span></span><span class="v" id="poseTitle"></span></div>
   <div class="progress" id="progress"></div>
   <div class="actions">
@@ -230,7 +276,7 @@ canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-
 </section>
 
 <section id="result" class="screen hidden">
-  <h1 class="headline">HO HO HO!</h1>
+  <h1 class="headline" id="resultHead">HO HO HO!</h1>
   <div class="result-body">
     <img id="stripImg" alt="Christmas 4-cut">
     <div class="side">
@@ -294,6 +340,22 @@ const TX = {
   longpress:['사진을 길게 눌러도 저장할 수 있어요', 'You can also long-press the photo to save it', '写真を長押ししても保存できます', '长按照片也可以保存'],
   coffee:   ['☕ 산타에게 커피 한 잔 보내기', '☕ Buy Santa a coffee', '☕ サンタにコーヒーを一杯', '☕ 请圣诞老人喝杯咖啡'],
   tap:      ['터치해서 입장하기', 'TAP TO ENTER', 'タップして入場', '点击进入'],
+  vibeXmas: ['🎄 크리스마스', '🎄 Christmas', '🎄 クリスマス', '🎄 圣诞'],
+  vibeKitsch:['💖 키치', '💖 Kitsch', '💖 キッチュ', '💖 可爱风'],
+  modeSelfie:['셀카', 'Selfie', '自撮り', '自拍'],
+  modeRear: ['후면 카메라', 'Back camera', '背面カメラ', '后置镜头'],
+  modeTop:  ['룩업', 'Look-up', 'ルックアップ', '俯拍'],
+  hintSelfie:['얼굴 가까이 클로즈업', 'Close-up, faces near', '顔アップで近く', '靠近拍脸部特写'],
+  hintRear: ['친구가 찍거나 폰 세워두기', 'A friend shoots, or prop it up', '友だちが撮るか立てかけて', '朋友帮拍或立起手机'],
+  hintTop:  ['폰을 머리 위로, 다같이 올려다보기', 'Phone up high, everyone looks up', 'スマホを頭上に、みんなで見上げて', '手机举高，大家抬头看'],
+  deco:     ['꾸미기', 'Add-ons', 'デコ', '装饰'],
+  decoLoad: ['얼굴 인식 준비 중…', 'Getting face tracking ready…', '顔認識を準備中…', '正在准备人脸识别…'],
+  decoFail: ['이 브라우저에서는 꾸미기를 쓸 수 없어요', "Add-ons don't work in this browser", 'このブラウザではデコを使えません', '此浏览器无法使用装饰'],
+  decoNoFace:['얼굴이 보이면 액세서리가 붙어요', 'Show your face to wear it', '顔が映るとアクセが付きます', '露出脸部就会戴上饰品'],
+  kWelcome1:['키치 네컷에', 'WELCOME TO', 'キッチュ4カットへ', '欢迎来到'],
+  kWelcome2:['오신 걸 환영해요 💖', 'KITSCH 4-CUT', 'ようこそ💖', '可爱风四格照相馆'],
+  kSub:     ['오늘 제일 귀여운 네 컷,\n친구랑 같이 남겨요!', 'The cutest four shots of today,\ntake them with your bestie!', '今日いちばん可愛い4カット、\n友だちと残そう！', '今天最可爱的四格，\n和好朋友一起拍吧！'],
+  kReady:   ['키치 네컷 완성! 💖', 'Your kitsch 4-cut is ready 💖', 'キッチュ4カット完成💖', '可爱风四格完成啦💖'],
   together: ['함께', 'Together', 'みんなで', '一起'],
   everyone: ['모두 함께', 'Everyone', '全員で', '大家一起'],
 };
@@ -316,6 +378,11 @@ const HANT = {
   '砰！爱的子弹': '砰！愛的子彈', '啊！正中红心': '啊！正中紅心', '半颗爱心': '半顆愛心', '托腮装酷': '托腮裝酷', '变身圣诞树': '變身聖誕樹',
   '敬礼！圣诞老人小分队': '敬禮！聖誕老人小分隊', '打雪仗一击！': '打雪仗一擊！', '头顶比心': '頭頂比心', '脸贴脸': '臉貼臉',
   '两人合成一颗心': '兩人合成一顆心', '砰！→ 正中红心': '砰！→ 正中紅心', '亲密脸贴脸': '親密臉貼臉', '按身高阶梯点赞': '按身高階梯比讚',
+  '🎄 圣诞': '🎄 聖誕', '💖 可爱风': '💖 可愛風', '后置镜头': '後置鏡頭', '靠近拍脸部特写': '靠近拍臉部特寫', '朋友帮拍或立起手机': '朋友幫拍或立起手機',
+  '手机举高，大家抬头看': '手機舉高，大家抬頭看', '装饰': '裝飾', '正在准备人脸识别…': '正在準備人臉辨識…', '此浏览器无法使用装饰': '此瀏覽器無法使用裝飾',
+  '露出脸部就会戴上饰品': '露出臉部就會戴上飾品', '可爱风四格照相馆': '可愛風四格照相館', '今天最可爱的四格，\n和好朋友一起拍吧！': '今天最可愛的四格，\n和好朋友一起拍吧！',
+  '可爱风四格完成啦💖': '可愛風四格完成啦💖', '对着天空比耶': '對著天空比耶', '伸手抓镜头': '伸手抓鏡頭', '向中间伸手': '向中間伸手', '手合在一起变星星': '手合在一起變星星',
+  '青柠苏打': '青檸蘇打', '樱桃': '櫻桃', '贴纸': '貼紙', '棋盘格': '棋盤格', '爱心': '愛心',
   '人浪万岁': '人浪萬歲', '红色幕布': '紅色布幕', '绿色小镇': '綠色小鎮', '午夜蓝': '午夜藍', '经典': '經典', '礼物丝带': '禮物緞帶',
 };
 const HT = s => lang === 'zht' ? (HANT[s] ?? s) : s;
@@ -366,9 +433,20 @@ const POSES = [
   ['머리 위 손가락 하트', ['Finger heart overhead', '頭の上で指ハート', '头顶比心'], akimbo, A(160, 175, .5, .5, 'heart')],
   ['볼 맞대기', ['Cheek to cheek', 'ほっぺくっつけ', '脸贴脸'], H(cheek, 'peace'), armDown, 8, 14, false],
   ['어깨동무', ['Arm around a friend', '肩組み', '勾肩搭背'], armDown, A(95, 92, .55, .65, 'palm'), 0, 0, false],
+  ['하늘 보고 브이', ['Peace up to the sky', '空に向かってピース', '对着天空比耶'], A(150, 172, .5, .5, 'peace')],
+  ['카메라 잡기 손 뻗기', ['Reach for the camera', 'カメラに手を伸ばして', '伸手抓镜头'], A(165, 168, .55, .55, 'palm'), A(140, 150, .5, .5, 'palm')],
+  ['셀카 팔 뻗기', ['Arm out for the selfie', '腕を伸ばして自撮り', '伸手自拍'], H(cheek, 'peace'), A(110, 125, .55, .6)],
+  ['가운데로 손 뻗기', ['Reach to the middle', '真ん中に手を伸ばす', '向中间伸手'], A(200, 196, .5, .55, 'palm'), A(150, 150, .5, .55, 'palm'), 6, 0, false],
 ].map(([name, labels, left, right, lean = 0, tilt = 0, solo = true]) => ({ name, labels, left, right: right || left, lean, tilt, solo }));
 const idx = name => { const i = POSES.findIndex(p => p.name === name); if (i < 0) throw new Error('no pose ' + name); return i; };
-const SOLO = POSES.map((p, i) => p.solo ? i : -1).filter(i => i >= 0);
+// Which camera mode each pose suits: selfie = hands near the face (outline is drawn close-up), look-up = arms up toward a camera held overhead.
+const SELFIE = new Set(['볼 옆 브이', '양손 볼 콕', '나홀로 집에! 깜짝', '꽃받침', '양손 브이', '볼 옆 손가락 하트', '양손 손가락 하트', '냥냥 고양이 손',
+  '쉿! 산타한텐 비밀', '수줍게 얼굴 가리기', '두 손 모아 소원 빌기', '턱 괴고 시크하게', '볼 맞대기', '셀카 팔 뻗기']);
+const LOOKUP = new Set(['만세! 메리 크리스마스', '머리 위 큰 하트', '반가워! 손 흔들기', '파이팅! 한 손 번쩍', '루돌프 뿔', '머리 위 손가락 하트',
+  '하늘 보고 브이', '카메라 잡기 손 뻗기', '양손 손가락 하트', '볼 옆 브이', '가운데로 손 뻗기']);
+const NOT_REAR = new Set(['셀카 팔 뻗기', '카메라 잡기 손 뻗기']);
+POSES.forEach(p => p.modes = [...(NOT_REAR.has(p.name) ? [] : ['rear']), ...(SELFIE.has(p.name) ? ['selfie'] : []), ...(LOOKUP.has(p.name) ? ['top'] : [])]);
+const soloFor = mode => POSES.map((p, i) => p.solo && p.modes.includes(mode) ? i : -1).filter(i => i >= 0);
 const pairs = (n, a, b, aZ = 0, bMir = true) => Array.from({ length: n }, (_, i) =>
   (i === n - 1 && n % 2 === 1) ? { name: '반가워! 손 흔들기' } : i % 2 === 0 ? { name: a, z: aZ } : { name: b, mirrored: bMir });
 const GROUPS = [
@@ -380,21 +458,25 @@ const GROUPS = [
   { name: '파도타기 만세', labels: ['Hooray wave', 'ウェーブでバンザイ', '人浪万岁'], min: 3, spacing: 1.5, slots: n => Array.from({ length: n }, (_, i) => ({ name: i % 2 === 0 ? '만세! 메리 크리스마스' : '허리에 손, 당당하게', dy: i % 2 === 0 ? -.6 : .6 })) },
   { name: '오늘의 주인공 가리키기', labels: ['Point at the star of the day', '今日の主役を指さし', '指向今天的主角'], min: 3, spacing: 1.5, slots: n => Array.from({ length: n }, (_, i) => i === Math.floor(n / 2) ? { name: '파이팅! 한 손 번쩍', dy: -1, z: 1 } : { name: '빵야! 사랑의 총알', mirrored: i > Math.floor(n / 2) }) },
 ];
+GROUPS.push({ name: '손 모아 별 만들기', labels: ['Hands together, make a star', '手を合わせて星を作ろう', '手合在一起变星星'], min: 2, spacing: 1.25,
+  slots: n => Array.from({ length: n }, (_, i) => (n % 2 && i === (n - 1) / 2) ? { name: '만세! 메리 크리스마스' } : { name: '가운데로 손 뻗기', mirrored: i >= n / 2 }) });
+const GROUP_MODES = { '둘이 합쳐 하트 완성': ['rear', 'top'], '다정하게 볼 맞대기': ['rear', 'selfie'], '파도타기 만세': ['rear', 'top'], '손 모아 별 만들기': ['top'] };
+GROUPS.forEach(g => g.modes = GROUP_MODES[g.name] || ['rear']);
 const label = (ko, labels) => lang === 'ko' ? ko : HT(labels[LI[lang] - 1]);
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
-function randomPoseSet(n, old) {
-  const groups = GROUPS.filter(g => g.min <= n);
+function randomPoseSet(n, old, mode = state.mode) {
+  const groups = GROUPS.filter(g => g.min <= n && g.modes.includes(mode)), solo = soloFor(mode);
   for (;;) {
     const roll = Math.random();
     let set;
-    if (n > 1 && roll < .45) {
+    if (n > 1 && groups.length && roll < .45) {
       const g = pick(groups);
       set = { group: g, spacing: g.spacing, people: g.slots(n).map(s => ({ t: idx(s.name), mirrored: !!s.mirrored, tilt: rnd(-3, 3), lean: 0, scale: 1, dy: s.dy || 0, z: s.z || 0 })) };
     } else {
-      const together = n > 1 && roll < .6, shared = pick(SOLO), mir = Math.random() < .5;
-      set = { people: Array.from({ length: n }, () => ({ t: together ? shared : pick(SOLO), mirrored: together ? mir : Math.random() < .5,
+      const together = n > 1 && roll < .6, shared = pick(solo), mir = Math.random() < .5;
+      set = { people: Array.from({ length: n }, () => ({ t: together ? shared : pick(solo), mirrored: together ? mir : Math.random() < .5,
         tilt: rnd(-8, 8), lean: rnd(-3, 3), scale: n === 1 ? 1 : rnd(.9, 1.05), dy: rnd(-.8, .8), z: 0 })) };
     }
     const key = set.people.map(p => p.t).join();
@@ -472,36 +554,39 @@ function arm(a, side) {
   const hd = hand(h, d2, side, a.hand);
   return { dashed: [capsule(sh, el, .21), capsule(el, h, .15)], solid: hd.shape, detail: hd.detail };
 }
-function body(tilt) {
-  const torso = [{ x: -.5, y: 2.6 }, { x: -.64, y: .28 }, ...quad({ x: -.64, y: .28 }, { x: -.66, y: -.04 }, { x: -.28, y: -.06 }),
-    ...quad({ x: -.28, y: -.06 }, { x: 0, y: -.12 }, { x: .28, y: -.06 }), ...quad({ x: .28, y: -.06 }, { x: .66, y: -.04 }, { x: .64, y: .28 }), { x: .5, y: 2.6 }];
+function body(tilt, top) {
+  const by = top ? 1.5 : 2.6, bx = top ? .36 : .5;
+  const torso = [{ x: -bx, y: by }, { x: -.64, y: .28 }, ...quad({ x: -.64, y: .28 }, { x: -.66, y: -.04 }, { x: -.28, y: -.06 }),
+    ...quad({ x: -.28, y: -.06 }, { x: 0, y: -.12 }, { x: .28, y: -.06 }), ...quad({ x: .28, y: -.06 }, { x: .66, y: -.04 }, { x: .64, y: .28 }), { x: bx, y: by }];
   const pivot = M.mul(M.mul(M.T(0, -.12), M.R(tilt * Math.PI / 180)), M.T(0, .12));
-  return { dashed: [torso, mapPoly(pivot, capsule({ x: 0, y: -.32 }, { x: 0, y: -.02 }, .24)), mapPoly(pivot, ellipse({ x: 0, y: -.62 }, .28, .34))], solid: [], detail: [] };
+  return { dashed: [torso, mapPoly(pivot, capsule({ x: 0, y: -.32 }, { x: 0, y: -.02 }, .24)), mapPoly(pivot, top ? ellipse({ x: 0, y: -.64 }, .42, .46) : ellipse({ x: 0, y: -.62 }, .28, .34))], solid: [], detail: [] };
 }
-function personParts(pp) {
+function personParts(pp, mode) {
   const tp = POSES[pp.t], sign = pp.mirrored ? -1 : 1;
   const [l, r] = pp.mirrored ? [tp.right, tp.left] : [tp.left, tp.right];
   const lean = (tp.lean * sign + pp.lean) * Math.PI / 180;
   const hips = M.mul(M.mul(M.T(0, 1.5), M.R(lean)), M.T(0, -1.5));
-  return [body(tp.tilt * sign + pp.tilt), arm(l, -1), arm(r, 1)].map(p => ({
+  return [body(tp.tilt * sign + pp.tilt, mode === 'top'), arm(l, -1), arm(r, 1)].map(p => ({
     dashed: p.dashed.map(q => mapPoly(hips, q)), solid: p.solid.map(q => mapPoly(hips, q)), detail: p.detail.map(q => mapPoly(hips, q)) }));
 }
 const polyPath = (ctx, poly) => { ctx.beginPath(); poly.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); };
 
 /** Each limb's outline is the outside of its union: stroke every polygon wide, then erase all interiors. */
-function drawPoseSet(set, canvas) {
+function drawPoseSet(set, canvas, mode = state.mode) {
   const W = canvas.width, Hh = canvas.height, ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, W, Hh);
-  const n = set.people.length, slot = W / n, base = Math.min(Hh * .3, slot / 1.55), lw = Math.max(2, base * .022);
+  // selfie: bigger and lower (shoulders near the bottom edge); look-up: big heads in the middle; rear: the full upper body
+  const big = mode === 'selfie', top = mode === 'top';
+  const n = set.people.length, slot = W / n, base = big ? Math.min(Hh * .5, slot / 1.05) : top ? Math.min(Hh * .34, slot / 1.25) : Math.min(Hh * .3, slot / 1.55), lw = Math.max(2, base * .022);
   const step = n > 1 ? Math.min(set.spacing ? base * set.spacing : slot, (W - base * 1.4) / (n - 1)) : 0;
   const placed = set.people.map((p, i) => {
-    const s = base * p.scale, x = W / 2 + (i - (n - 1) / 2) * step, y = Hh * .55 + s * .45 + p.dy * Hh * .05;
+    const s = base * p.scale, x = W / 2 + (i - (n - 1) / 2) * step, y = big ? Hh * .66 + p.dy * Hh * .03 : top ? Hh * .5 + s * .35 + p.dy * Hh * .03 : Hh * .55 + s * .45 + p.dy * Hh * .05;
     return { p, m: M.mul(M.T(x, y), M.S(s)) };
   }).sort((a, b) => a.p.z - b.p.z || a.p.scale - b.p.scale);
   const mask = document.createElement('canvas'), line = document.createElement('canvas');
   mask.width = line.width = W; mask.height = line.height = Hh;
   const mk = mask.getContext('2d'), ln = line.getContext('2d');
-  for (const { p, m } of placed) for (const part of personParts(p)) {
+  for (const { p, m } of placed) for (const part of personParts(p, mode)) {
     const dashed = part.dashed.map(q => mapPoly(m, q)), solid = part.solid.map(q => mapPoly(m, q)), all = [...dashed, ...solid];
     mk.clearRect(0, 0, W, Hh); mk.fillStyle = '#fff';
     for (const q of all) { polyPath(mk, q); mk.fill(); }
@@ -643,6 +728,28 @@ function speckle(ctx, w, h, u, rand) {
     ctx.beginPath(); ctx.ellipse(rand() * w, rand() * h, r * 1.1, r * .5, 0, 0, 7); ctx.fill(); }
 }
 
+// ───────────────────────── kitsch art ─────────────────────────
+const INK = '#2B1B3D';
+function heart(c, x, y, s, fill, line = INK) { c.save(); c.translate(x, y); c.beginPath(); c.moveTo(0, s * .35);
+  c.bezierCurveTo(-s * .6, -s * .05, -s * .45, -s * .6, 0, -s * .28); c.bezierCurveTo(s * .45, -s * .6, s * .6, -s * .05, 0, s * .35); c.closePath();
+  c.fillStyle = fill; c.fill(); if (line) { c.lineWidth = Math.max(1.5, s * .07); c.strokeStyle = line; c.lineJoin = 'round'; c.stroke(); } c.restore(); }
+function star(c, x, y, r, fill, line = INK) { c.save(); c.translate(x, y); c.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath();
+  c.fillStyle = fill; c.fill(); if (line) { c.lineWidth = Math.max(1.5, r * .1); c.strokeStyle = line; c.lineJoin = 'round'; c.stroke(); } c.restore(); }
+function kitschBg(c, groundH) {
+  let g = c.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#FFB3DA'); g.addColorStop(1, '#FF8CC6'); c.fillStyle = g; c.fillRect(0, 0, VW, VH);
+  const cell = compact ? 26 : 34; c.fillStyle = 'rgba(255,255,255,.22)';
+  for (let y = 0, r = 0; y < VH; y += cell, r++) for (let x = (r % 2) * cell; x < VW; x += cell * 2) c.fillRect(x, y, cell, cell);
+  const rand = seeded(3), pr = arr => arr[Math.floor(rand() * arr.length)];
+  for (let i = 0; i < (compact ? 10 : 18); i++) { const x = rand() * VW, y = rand() * VH * .85, s = (16 + rand() * 22) * (compact ? .8 : 1);
+    if (rand() < .5) heart(c, x, y, s, pr(['#FF2E8B', '#FFFFFF', '#C9F23A'])); else star(c, x, y, s * .6, pr(['#FFE14D', '#FFFFFF', '#B79CFF'])); }
+  const base = VH - groundH - 18; c.beginPath(); c.moveTo(0, VH); c.lineTo(0, base);
+  for (let x = 0; x <= VW + 20; x += 20) c.lineTo(x, base + Math.sin(x / 30) * 8); c.lineTo(VW, VH); c.closePath();
+  c.fillStyle = '#B79CFF'; c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
+  const cb = 14, y0 = VH - groundH + 12;
+  for (let x = 0, i = 0; x < VW; x += cb, i++) for (let r = 0; r < 2; r++) { c.fillStyle = (i + r) % 2 ? INK : '#FFFFFF'; c.fillRect(x, y0 + r * cb, cb, cb); }
+}
+
 // ───────────────────────── backdrop + ambient (sparkles, town, snow) ─────────────────────────
 const bg = document.getElementById('bg'), fg = document.getElementById('fg');
 let VW = 0, VH = 0, DPR = 1, compact = false, staticBg = null, sparkles = [], flakesBack = [], flakesFront = [];
@@ -656,6 +763,7 @@ function layout() {
   // static layer: curtain + stage frame + town, rendered once per size
   staticBg = document.createElement('canvas'); staticBg.width = VW * DPR; staticBg.height = VH * DPR;
   const c = staticBg.getContext('2d'); c.scale(DPR, DPR);
+  if (K()) kitschBg(c, groundH); else {
   c.fillStyle = '#830C18'; c.fillRect(0, 0, VW, VH);
   const fold = compact ? 38 : 54;
   for (let x = 0; x < VW; x += fold) { const g = c.createLinearGradient(x, 0, x + fold, 0);
@@ -670,6 +778,7 @@ function layout() {
   c.beginPath(); c.roundRect(compact ? 0 : 18, base, VW - (compact ? 0 : 36), groundH + 40, [22, 22, 0, 0]);
   const gg = c.createLinearGradient(0, base, 0, VH); gg.addColorStop(0, '#15503A'); gg.addColorStop(1, '#0A2C1F'); c.fillStyle = gg; c.fill();
   c.strokeStyle = 'rgba(255,246,227,.18)'; c.lineWidth = 1; c.stroke();
+  }
   const rand = seeded(1);
   sparkles = Array.from({ length: 16 }, () => ({ x: .04 + rand() * .92, y: .05 + rand() * .57, ph: rand() * 10, r: (5 + rand() * 10) * (compact ? .8 : 1) }));
   flakesBack = makeFlakes(compact ? 110 : 160, false, rand); flakesFront = makeFlakes(compact ? 18 : 26, true, rand);
@@ -677,13 +786,14 @@ function layout() {
 function drawFlakes(ctx, flakes, time) {
   for (const f of flakes) {
     const y = ((time * f.sp + f.ph * 3000) % (VH + 30)) - 15, x = f.x * VW + Math.sin(time * .6 + f.ph * 40) * f.sw;
+    if (K()) { heart(ctx, x, y, f.r * 4, `rgba(255,255,255,${f.a + .2})`, null); continue; } // kitsch: falling hearts instead of snow
     ctx.fillStyle = `rgba(255,255,255,${f.a})`; ctx.beginPath(); ctx.arc(x, y, f.r, 0, 7); ctx.fill();
   }
 }
 function frame(now) {
   const time = now / 1000, b = bg.getContext('2d'), f = fg.getContext('2d');
   b.setTransform(1, 0, 0, 1, 0, 0); b.drawImage(staticBg, 0, 0); b.setTransform(DPR, 0, 0, DPR, 0, 0);
-  for (const s of sparkles) sparkle(b, s.x * VW, s.y * VH, s.r, .25 + .75 * Math.pow(Math.abs(Math.sin(time * .7 + s.ph)), 3));
+  for (const s of sparkles) sparkle(b, s.x * VW, s.y * VH, s.r, .25 + .75 * Math.pow(Math.abs(Math.sin(time * .7 + s.ph)), 3), K() ? '#FFFFFF' : undefined);
   drawFlakes(b, flakesBack, time);
   f.setTransform(1, 0, 0, 1, 0, 0); f.clearRect(0, 0, fg.width, fg.height); f.setTransform(DPR, 0, 0, DPR, 0, 0);
   f.shadowColor = 'rgba(255,255,255,.8)'; f.shadowBlur = 3; drawFlakes(f, flakesFront, time); f.shadowBlur = 0;
@@ -778,24 +888,52 @@ function sfx(kind) {
 
 // ───────────────────────── app state + screens ─────────────────────────
 const $ = id => document.getElementById(id);
-const state = { people: 2, photos: [], pose: null, busy: false, stage: 'setup', theme: 0, frame: 0 };
+// Christmas style until the 25th, kitsch after; the visitor's own pick is remembered.
+const defaultVibe = () => { const d = new Date(); return d.getMonth() === 11 && d.getDate() <= 25 ? 'xmas' : 'kitsch'; };
+const savedVibe = localStorage.getItem('vibe'), savedMode = localStorage.getItem('mode');
+const state = { people: 2, photos: [], pose: null, busy: false, stage: 'setup', theme: 0, frame: 0, acc: '',
+  vibe: ['xmas', 'kitsch'].includes(savedVibe) ? savedVibe : defaultVibe(), mode: ['selfie', 'rear', 'top'].includes(savedMode) ? savedMode : 'selfie' };
+const K = () => state.vibe === 'kitsch';
 function show(stage) {
   state.stage = stage;
   for (const s of ['setup', 'shoot', 'result']) $(s).classList.toggle('hidden', s !== stage);
-  if (stage === 'shoot') { startCamera(); renderShoot(true); }
+  if (stage === 'shoot') { startCamera(); renderShoot(true); if (state.acc && faceDet) decoLoop(); }
   if (stage === 'result') renderResult();
 }
 function applyLang() {
   document.documentElement.lang = { zh: 'zh-Hans', zht: 'zh-Hant' }[lang] || lang;
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
-  $('welcome').innerHTML = `${t('welcome1')}<br>${t('welcome2')}`;
-  renderChips();
+  $('welcome').innerHTML = K() ? `${t('kWelcome1')}<br>${t('kWelcome2')}` : `${t('welcome1')}<br>${t('welcome2')}`;
+  document.querySelector('#setup .sub').textContent = t(K() ? 'kSub' : 'sub');
+  document.querySelector('#result .done-msg').textContent = t(K() ? 'kReady' : 'ready');
+  $('resultHead').textContent = K() ? 'OMG CUTE!' : 'HO HO HO!';
+  renderChips(); renderVibe(); renderModes(); renderDeco();
   if (state.pose) $('poseTitle').textContent = poseTitle(state.pose);
   $('peopleLabel').textContent = lang === 'en' ? state.people : state.people + t('person');
   $('shootLabel').textContent = state.busy ? t('wait') : t('shoot');
   $('saveLabel').textContent = isMobileShare() ? t('saveShare') : t('save');
   renderThemes(); renderFrames();
   const cu = coffeeURL(); $('coffeeBtn').hidden = !cu; if (cu) $('coffeeBtn').href = cu;
+}
+function renderVibe() {
+  $('vibeSel').innerHTML = '';
+  for (const v of ['xmas', 'kitsch']) { const b = document.createElement('button'); b.className = state.vibe === v ? 'on' : '';
+    b.textContent = t(v === 'xmas' ? 'vibeXmas' : 'vibeKitsch'); b.onclick = () => setVibe(v); $('vibeSel').append(b); }
+}
+function setVibe(v) {
+  if (state.vibe === v) return;
+  state.vibe = v; localStorage.setItem('vibe', v); state.theme = state.frame = 0; track('vibe-' + v);
+  document.documentElement.classList.toggle('kitsch', K()); document.querySelector('meta[name=theme-color]').content = K() ? '#FF9ACB' : '#830C18';
+  layout(); applyLang();
+}
+function renderModes() {
+  $('modes').innerHTML = '';
+  for (const [m, icon, k, h] of [['selfie', '🤳', 'modeSelfie', 'hintSelfie'], ['rear', '📷', 'modeRear', 'hintRear'], ['top', '⬆️', 'modeTop', 'hintTop']]) {
+    const b = document.createElement('button'); b.className = 'mode' + (state.mode === m ? ' on' : '');
+    b.innerHTML = `<b>${icon}</b><span>${t(k)}</span><small>${t(h)}</small>`;
+    b.onclick = () => { state.mode = m; localStorage.setItem('mode', m); renderModes(); };
+    $('modes').append(b);
+  }
 }
 function renderChips() {
   $('chips').innerHTML = '';
@@ -809,26 +947,115 @@ function renderChips() {
 
 // camera
 const video = $('video');
-let stream = null;
+let stream = null, streamFacing = '';
 async function startCamera() {
-  if (stream) return;
+  const want = state.mode === 'rear' ? 'environment' : 'user';
+  $('frame').classList.toggle('rear', want === 'environment'); // back camera: no mirroring
+  if (stream && streamFacing === want) return;
+  if (stream) { stream.getTracks().forEach(tr => tr.stop()); stream = null; }
   const msg = text => { $('camMsg').hidden = !text; $('camMsg').firstElementChild.textContent = text || ''; $('shootBtn').disabled = !!text || state.busy; };
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return msg(t(location.protocol === 'https:' ? 'camNone' : 'camHttps'));
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false });
-    video.srcObject = stream; await video.play().catch(() => {}); msg('');
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: want, width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false });
+    streamFacing = want; video.srcObject = stream; await video.play().catch(() => {}); msg('');
   } catch (e) { msg(t(e.name === 'NotAllowedError' ? 'camDenied' : 'camNone')); }
 }
 /** 4:3 centre crop (same as the preview's object-fit: cover), mirrored like the preview, warm booth tone. */
-function snapshot() {
-  const vw = video.videoWidth, vh = video.videoHeight; if (!vw) return null;
-  let sw = vw, sh = vh, sx = 0, sy = 0;
+function cropRect() {
+  const vw = video.videoWidth, vh = video.videoHeight; let sw = vw, sh = vh, sx = 0, sy = 0;
   if (vw / vh > 4 / 3) { sw = vh * 4 / 3; sx = (vw - sw) / 2; } else { sh = vw * 3 / 4; sy = (vh - sh) / 2; }
+  return { sx, sy, sw, sh };
+}
+function snapshot() {
+  if (!video.videoWidth) return null;
+  const { sx, sy, sw, sh } = cropRect();
   const W = Math.min(1440, Math.round(sw)), Hh = Math.round(W * 3 / 4), c = document.createElement('canvas'); c.width = W; c.height = Hh;
-  const x = c.getContext('2d'); x.translate(W, 0); x.scale(-1, 1); x.drawImage(video, sx, sy, sw, sh, 0, 0, W, Hh); x.setTransform(1, 0, 0, 1, 0, 0);
+  const x = c.getContext('2d'); if (state.mode !== 'rear') { x.translate(W, 0); x.scale(-1, 1); }
+  x.drawImage(video, sx, sy, sw, sh, 0, 0, W, Hh); drawDeco(x, W / sw, sx, sy); x.setTransform(1, 0, 0, 1, 0, 0);
   x.globalCompositeOperation = 'soft-light'; x.fillStyle = 'rgba(255,170,90,.22)'; x.fillRect(0, 0, W, Hh);
   x.globalCompositeOperation = 'screen'; x.fillStyle = 'rgba(255,236,214,.06)'; x.fillRect(0, 0, W, Hh);
   return c;
+}
+
+// ───────────────────────── face add-ons: MediaPipe face detector, on the phone (nothing is uploaded) ─────────────────────────
+const ACCS = ['', '👑', '🕶️', '💖', '🎀', '🎅', '🦌']; // '' none · 💖 heart glasses, 🎅 Santa hat, 🦌 antlers are drawn; the rest are emoji
+const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0';
+const FACE_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
+let faceDet = null, faceLoad = null, faces = [], lastVT = -1, decoRunning = false;
+// ponytail: short-range model (best within ~2 m); faces far away in back-camera shots may not be found
+function loadFaces() {
+  return faceLoad || (faceLoad = (async () => {
+    const v = await import(MP + '/vision_bundle.mjs'), fs = await v.FilesetResolver.forVisionTasks(MP + '/wasm');
+    const opts = delegate => ({ baseOptions: { modelAssetPath: FACE_MODEL, delegate }, runningMode: 'VIDEO', minDetectionConfidence: .5 });
+    faceDet = await v.FaceDetector.createFromOptions(fs, opts('GPU')).catch(() => v.FaceDetector.createFromOptions(fs, opts('CPU')));
+  })());
+}
+function renderDeco() {
+  $('deco').innerHTML = `<span class="k">${t('deco')}</span>`;
+  for (const a of ACCS) { const b = document.createElement('button'); b.className = a === state.acc ? 'on' : ''; b.textContent = a || '🚫';
+    b.setAttribute('aria-label', a || 'none'); b.onclick = () => pickAcc(a); $('deco').append(b); }
+  const st = document.createElement('div'); st.className = 'st'; st.id = 'decoSt'; $('deco').append(st);
+}
+const decoStatus = s => { const el = $('decoSt'); if (el && el.textContent !== (s || '')) el.textContent = s || ''; };
+async function pickAcc(a) {
+  state.acc = a; renderDeco(); if (!a) return;
+  track('acc-' + ACCS.indexOf(a), 'Add-on ' + a);
+  if (!faceDet) {
+    decoStatus(t('decoLoad'));
+    try { await loadFaces(); } catch (e) { faceLoad = null; state.acc = ''; renderDeco(); decoStatus(t('decoFail')); return; }
+  }
+  decoLoop();
+}
+function smoothFaces(dets) { // eyes in video pixels, eased toward the last frame so add-ons don't jitter
+  const vw = video.videoWidth, vh = video.videoHeight, P = k => ({ x: k.x * vw, y: k.y * vh });
+  const now = dets.filter(d => d.keypoints && d.keypoints.length >= 2).map(d => ({ e1: P(d.keypoints[0]), e2: P(d.keypoints[1]) })).sort((a, b) => a.e1.x - b.e1.x);
+  if (now.length !== faces.length) return now;
+  const L = (cur, old) => ({ x: old.x + (cur.x - old.x) * .5, y: old.y + (cur.y - old.y) * .5 });
+  return now.map((f, i) => ({ e1: L(f.e1, faces[i].e1), e2: L(f.e2, faces[i].e2) }));
+}
+function decoLoop() {
+  if (decoRunning) return; decoRunning = true;
+  const cv = $('decoCanvas');
+  const step = () => {
+    const x = cv.getContext('2d');
+    if (state.stage !== 'shoot' || !state.acc || !faceDet) { x.clearRect(0, 0, cv.width, cv.height); faces = []; decoRunning = false; decoStatus(''); return; }
+    if (video.readyState >= 2 && video.currentTime !== lastVT) {
+      lastVT = video.currentTime; try { faces = smoothFaces(faceDet.detectForVideo(video, performance.now()).detections); } catch (e) { /* skip a frame */ }
+    }
+    const r = cv.getBoundingClientRect(), w = Math.round(r.width * DPR), h = Math.round(r.height * DPR);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    x.clearRect(0, 0, w, h);
+    if (video.videoWidth) { const c = cropRect(); drawDeco(x, w / c.sw, c.sx, c.sy); }
+    decoStatus(faces.length ? '' : t('decoNoFace'));
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+/** Draws the chosen add-on on every face. k = canvas px per video px; (sx, sy) = the 4:3 crop's corner in the video. */
+function drawDeco(x, k, sx, sy) {
+  if (!state.acc) return;
+  for (const f of faces) {
+    let [a, b] = [f.e1, f.e2].map(p => ({ x: (p.x - sx) * k, y: (p.y - sy) * k })); if (a.x > b.x) [a, b] = [b, a];
+    const d = Math.hypot(b.x - a.x, b.y - a.y); if (d < 4) continue; // d = distance between the eyes: every add-on is sized from it
+    x.save(); x.translate((a.x + b.x) / 2, (a.y + b.y) / 2); x.rotate(Math.atan2(b.y - a.y, b.x - a.x)); accessory(x, state.acc, d); x.restore();
+  }
+}
+function emoji(x, ch, px, py, size) { x.font = `${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, px, py); }
+function accessory(x, a, d) { // origin = between the eyes, -y = up the face
+  if (a === '👑') emoji(x, '👑', 0, -1.85 * d, 2.1 * d);
+  if (a === '🕶️') emoji(x, '🕶️', 0, .12 * d, 2.5 * d);
+  if (a === '🎀') { x.save(); x.translate(1.05 * d, -1.55 * d); x.rotate(.35); emoji(x, '🎀', 0, 0, 1.4 * d); x.restore(); }
+  if (a === '💖') { for (const s of [-1, 1]) heart(x, s * .52 * d, .12 * d, .95 * d, 'rgba(255,79,163,.92)');
+    x.strokeStyle = INK; x.lineWidth = .08 * d; x.beginPath(); x.moveTo(-.12 * d, -.02 * d); x.quadraticCurveTo(0, -.12 * d, .12 * d, -.02 * d); x.stroke(); }
+  if (a === '🎅') { const w = 2.7 * d, y = -1.35 * d;
+    x.fillStyle = '#D6213A'; x.beginPath(); x.moveTo(-w / 2, y); x.quadraticCurveTo(-w * .2, y - 1.5 * d, w * .5, y - 1.2 * d); x.quadraticCurveTo(w * .15, y - .8 * d, w / 2, y); x.closePath(); x.fill();
+    x.fillStyle = '#FFFFFF'; x.beginPath(); x.roundRect(-w / 2 - .1 * d, y - .22 * d, w + .2 * d, .5 * d, .25 * d); x.fill();
+    x.beginPath(); x.arc(w * .5, y - 1.2 * d, .28 * d, 0, 7); x.fill(); }
+  if (a === '🦌') { x.lineCap = 'round';
+    for (const s of [-1, 1]) { const bx = s * .75 * d, by = -1.45 * d;
+      x.strokeStyle = '#8B5A2B'; x.lineWidth = .22 * d; x.beginPath(); x.moveTo(bx, by); x.quadraticCurveTo(bx + s * .2 * d, by - .8 * d, bx + s * .55 * d, by - 1.25 * d);
+      x.moveTo(bx + s * .12 * d, by - .45 * d); x.lineTo(bx + s * .55 * d, by - .55 * d); x.moveTo(bx + s * .3 * d, by - .9 * d); x.lineTo(bx - s * .05 * d, by - 1.2 * d); x.stroke();
+      x.fillStyle = '#C08A5A'; x.beginPath(); x.ellipse(s * .95 * d, -1.0 * d, .28 * d, .16 * d, s * .5, 0, 7); x.fill(); } }
 }
 
 // shoot screen
@@ -847,7 +1074,7 @@ function renderProgress() {
   $('progress').innerHTML = '';
   for (let i = 0; i < 4; i++) {
     const s = document.createElement('div'), p = state.photos[i]; s.className = 'slot' + (p ? ' done' : '');
-    const inner = document.createElement('div'); if (p) inner.style.backgroundImage = `url(${p.toDataURL('image/jpeg', .6)})`; else inner.textContent = '❄';
+    const inner = document.createElement('div'); if (p) inner.style.backgroundImage = `url(${p.toDataURL('image/jpeg', .6)})`; else inner.textContent = K() ? '♡' : '❄';
     s.append(inner); $('progress').append(s);
   }
   $('cutLabel').textContent = `Cut ${Math.min(state.photos.length + 1, 4)} / 4`;
@@ -857,7 +1084,7 @@ async function shoot() {
   if (state.busy || state.photos.length >= 4 || $('shootBtn').disabled) return;
   state.busy = true; $('shootBtn').disabled = true; $('newPoseBtn').disabled = true; applyLang();
   for (let i = 5; i >= 1; i--) {
-    $('count').innerHTML = `<b>${i}</b>` + (i === 1 ? '<em>Say, Merry Christmas!</em>' : ''); sfx('tick');
+    $('count').innerHTML = `<b>${i}</b>` + (i === 1 ? `<em>${K() ? 'Say cheese! 💖' : 'Say, Merry Christmas!'}</em>` : ''); sfx('tick');
     await new Promise(r => setTimeout(r, 1000));
   }
   $('count').innerHTML = '';
@@ -865,7 +1092,7 @@ async function shoot() {
   sfx('shutter'); const fl = $('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
   await new Promise(r => setTimeout(r, 800));
   state.busy = false; $('shootBtn').disabled = false; $('newPoseBtn').disabled = false; renderProgress(); applyLang();
-  if (state.photos.length >= 4) { sfx('done'); track('complete-' + state.people, `4-cut done (${state.people} people)`); show('result'); } else newPose();
+  if (state.photos.length >= 4) { sfx('done'); track('done-' + state.vibe + '-' + state.mode); track('complete-' + state.people, `4-cut done (${state.people} people)`); show('result'); } else newPose();
 }
 
 // ───────────────────────── strip (final 4-cut, 600×2060 @2x) ─────────────────────────
@@ -881,8 +1108,53 @@ const FRAMES = [
   { id: 'snow', icon: '❄️', names: ['눈꽃', 'Snowflake', 'スノー', '雪花'] },
   { id: 'grid', icon: '▦', names: ['2×2 카드', '2×2 Card', '2×2 カード', '2×2 卡片'] },
 ];
+const KTHEMES = [
+  { id: 'bubblegum', names: ['버블껌', 'Bubblegum', 'バブルガム', '泡泡糖'], bg: ['#FFC2E2', '#FF8CC6'], ink: INK, flake: '#FFFFFF', border: '#FFFFFF' },
+  { id: 'lime', names: ['라임 소다', 'Lime Soda', 'ライムソーダ', '青柠苏打'], bg: ['#F0FF9E', '#C9F23A'], ink: INK, flake: '#FFFFFF', border: '#FFFFFF' },
+  { id: 'lilac', names: ['라일락', 'Lilac', 'ライラック', '丁香紫'], bg: ['#E3D6FF', '#B79CFF'], ink: INK, flake: '#FFFFFF', border: '#FFFFFF' },
+  { id: 'cherry', names: ['체리', 'Cherry', 'チェリー', '樱桃'], bg: ['#FF6B8B', '#E0245E'], ink: INK, flake: '#FFFFFF', border: '#FFFFFF' },
+];
+const KFRAMES = [
+  { id: 'sticker', icon: '⭐', names: ['스티커', 'Stickers', 'ステッカー', '贴纸'] },
+  { id: 'hearts', icon: '💖', names: ['하트', 'Hearts', 'ハート', '爱心'] },
+  { id: 'checker', icon: '🏁', names: ['체커보드', 'Checker', 'チェッカー', '棋盘格'] },
+  { id: 'grid', icon: '▦', names: ['2×2 카드', '2×2 Card', '2×2 カード', '2×2 卡片'] },
+];
+const themes = () => K() ? KTHEMES : THEMES, frames = () => K() ? KFRAMES : FRAMES;
+const today = () => { const d = new Date(); return `${d.getFullYear()}. ${String(d.getMonth() + 1).padStart(2, '0')}. ${String(d.getDate()).padStart(2, '0')}`; };
+/** Kitsch 4-cut: candy colours, chunky outlined title, sticker-slapped photos, checker footer. Same sizes as the Christmas one. */
+function kitschStrip(theme, photos, frame) {
+  const grid = frame.id === 'grid', W = grid ? 1100 : 600, Hh = grid ? 1190 : 2060, S = 2, c = document.createElement('canvas'); c.width = W * S; c.height = Hh * S;
+  const x = c.getContext('2d'); x.scale(S, S); const ink = theme.ink, rand = seeded(8), pr = arr => arr[Math.floor(rand() * arr.length)];
+  const slots = [0, 1, 2, 3].map(i => grid ? [46 + (i % 2) * 516, 232 + Math.floor(i / 2) * 396, 492, 372] : [34, 230 + i * 418, 532, 402]);
+  let g = x.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, theme.bg[0]); g.addColorStop(1, theme.bg[1]); x.fillStyle = g; x.fillRect(0, 0, W, Hh);
+  if (frame.id === 'checker') { x.fillStyle = 'rgba(255,255,255,.55)'; for (let yy = 0, r = 0; yy < Hh; yy += 30, r++) for (let xx = (r % 2) * 30; xx < W; xx += 60) x.fillRect(xx, yy, 30, 30); }
+  else { x.fillStyle = 'rgba(255,255,255,.45)'; for (let yy = 12, r = 0; yy < Hh; yy += 34, r++) for (let xx = (r % 2) * 17 + 8; xx < W; xx += 34) { x.beginPath(); x.arc(xx, yy, 4, 0, 7); x.fill(); } }
+  x.strokeStyle = ink; x.lineWidth = 4; x.beginPath(); x.roundRect(12, 12, W - 24, Hh - 24, 18); x.stroke();
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = "800 60px Unbounded, sans-serif"; x.lineJoin = 'round';
+  const word = (s, y) => { x.fillStyle = ink; x.fillText(s, W / 2 + 5, y + 5); x.strokeStyle = ink; x.lineWidth = 10; x.strokeText(s, W / 2, y); x.fillStyle = '#FFFFFF'; x.fillText(s, W / 2, y); };
+  if (grid) word('BESTIE 4-CUT', 140); else { word('BESTIE', 104); word('4-CUT', 168); }
+  const badge = { hearts: 'luv u ♡', checker: 'xoxo', grid: 'besties forever' }[frame.id] || 'so cute ♡';
+  x.font = "italic 700 20px 'Playfair Display', Georgia, serif"; const bw = x.measureText(badge).width + 40;
+  x.fillStyle = '#FFFFFF'; x.beginPath(); x.roundRect(W / 2 - bw / 2, 182, bw, 34, 17); x.fill(); x.lineWidth = 2.5; x.stroke(); x.fillStyle = ink; x.fillText(badge, W / 2, 206);
+  for (let i = 0; i < 4; i++) {
+    const [px, py, pw, ph] = slots[i], b = 10;
+    x.fillStyle = ink; x.beginPath(); x.roundRect(px + 7, py + 7, pw, ph, 16); x.fill();
+    x.fillStyle = theme.border; x.beginPath(); x.roundRect(px, py, pw, ph, 16); x.fill(); x.lineWidth = 3; x.strokeStyle = ink; x.stroke();
+    x.save(); x.beginPath(); x.roundRect(px + b, py + b, pw - 2 * b, ph - 2 * b, 9); x.clip(); x.fillStyle = 'rgba(0,0,0,.15)'; x.fillRect(px, py, pw, ph);
+    if (photos[i]) x.drawImage(photos[i], px + b, py + b, pw - 2 * b, ph - 2 * b); x.restore();
+  }
+  if (frame.id !== 'checker') for (const [px, py, pw, ph] of slots) for (const [cx, cy] of [[px + 8, py + 8], [px + pw - 8, py + ph - 8]]) {
+    const s = 34 + rand() * 18;
+    if (frame.id === 'hearts' || rand() < .5) heart(x, cx, cy, s * 1.3, pr(['#FF2E8B', '#FF6FB5', '#FFFFFF']), ink); else star(x, cx, cy, s * .75, pr(['#FFE14D', '#C9F23A', '#FFFFFF']), ink);
+  }
+  x.fillStyle = ink; x.font = "800 22px Unbounded, sans-serif"; x.textAlign = 'center'; x.fillText(`Kitsch 4-Cut · ${today()}`, W / 2, Hh - 92);
+  for (let xx = 16, i = 0; xx < W - 16; xx += 20, i++) for (let r = 0; r < 2; r++) { x.fillStyle = (i + r) % 2 ? ink : '#FFFFFF'; x.fillRect(xx, Hh - 64 + r * 20, Math.min(20, W - 16 - xx), 20); }
+  return c;
+}
 /** The final 4-cut. theme = colours, frame = layout + decoration (strip 600×2060 or 2×2 card 1100×1190), @2x. */
 function drawStrip(theme, photos, frame) {
+  if (K()) return kitschStrip(theme, photos, frame);
   const grid = frame.id === 'grid', W = grid ? 1100 : 600, Hh = grid ? 1190 : 2060, S = 2, c = document.createElement('canvas'); c.width = W * S; c.height = Hh * S;
   const x = c.getContext('2d'); x.scale(S, S);
   const slots = [0, 1, 2, 3].map(i => grid ? [46 + (i % 2) * 516, 232 + Math.floor(i / 2) * 396, 492, 372] : [34, 230 + i * 418, 532, 402]);
@@ -936,7 +1208,7 @@ function drawStrip(theme, photos, frame) {
 let stripBlob = null, stripURL = null;
 function renderThemes() {
   $('themes').innerHTML = '';
-  THEMES.forEach((th, i) => {
+  themes().forEach((th, i) => {
     const b = document.createElement('button'); b.className = 'theme' + (i === state.theme ? ' on' : '');
     b.innerHTML = `<i style="background:linear-gradient(${th.bg[0]},${th.bg[1]});color:${th.ink}">❄</i>${HT(th.names[LI[lang]])}`;
     b.onclick = () => { state.theme = i; renderThemes(); renderResult(); };
@@ -945,7 +1217,7 @@ function renderThemes() {
 }
 function renderFrames() {
   $('frames').innerHTML = '';
-  FRAMES.forEach((fr, i) => {
+  frames().forEach((fr, i) => {
     const b = document.createElement('button'); b.className = 'theme' + (i === state.frame ? ' on' : '');
     b.innerHTML = `<i style="background:rgba(255,255,255,.16);font-size:20px">${fr.icon}</i>${HT(fr.names[LI[lang]])}`;
     b.onclick = () => { state.frame = i; renderFrames(); renderResult(); };
@@ -968,10 +1240,10 @@ function storyImage(theme, strip) {
 }
 let storyBlob = null;
 function renderResult() {
-  const c = drawStrip(THEMES[state.theme], state.photos, FRAMES[state.frame]);
+  const c = drawStrip(themes()[state.theme], state.photos, frames()[state.frame]);
   c.toBlob(b => { stripBlob = b; if (stripURL) URL.revokeObjectURL(stripURL); stripURL = URL.createObjectURL(b); $('stripImg').src = stripURL; }, 'image/png');
   // made ahead of time: iOS only opens the share sheet if share() runs right inside the tap
-  storyBlob = null; storyImage(THEMES[state.theme], c).toBlob(b => { storyBlob = b; }, 'image/png');
+  storyBlob = null; storyImage(themes()[state.theme], c).toBlob(b => { storyBlob = b; }, 'image/png');
   $('toast').hidden = true; $('shareBtn').hidden = !(canShareFiles() && !isMobileShare());
 }
 const stripFile = () => new File([stripBlob], `christmas-4cut-${Date.now()}.png`, { type: 'image/png' });
@@ -1021,13 +1293,15 @@ const coffeeURL = () => lang === 'ko' ? COFFEE_TOSS : COFFEE_BMC;
 
 // ───────────────────────── wire up ─────────────────────────
 function init() {
-  layout(); drawIntro(); requestAnimationFrame(frame);
+  document.documentElement.classList.toggle('kitsch', K()); if (K()) document.querySelector('meta[name=theme-color]').content = '#FF9ACB';
+  layout(); requestAnimationFrame(frame);
+  if (K()) { introOpen = true; $('intro').remove(); } else { drawIntro(); $('intro').onclick = openIntro; setTimeout(openIntro, 3000); } // the velvet-curtain intro is the Christmas studio
   const sel = $('langSel');
   for (const [k, v] of Object.entries(LANGS)) { const o = document.createElement('option'); o.value = k; o.textContent = v; sel.append(o); }
   sel.value = lang; sel.onchange = () => { lang = sel.value; localStorage.setItem('lang', lang); applyLang(); };
   const sp = $('spk1').getContext('2d'); sparkle(sp, 96, 60, 56, 1); sparkle(sp, 36, 120, 26, .9);
   const bw = $('bow1').getContext('2d'); bow(bw, 12, 6, 240, 150);
-  $('startBtn').onclick = () => { state.photos = []; track('start', 'Start shooting'); show('shoot'); };
+  $('startBtn').onclick = () => { state.photos = []; track('start', 'Start shooting'); track('mode-' + state.mode); show('shoot'); };
   $('coffeeBtn').addEventListener('click', () => track('coffee-' + lang, 'Coffee button'));
   $('backBtn').onclick = () => { if (!state.busy) show('setup'); };
   $('minus').onclick = () => { if (!state.busy && state.people > 1) { state.people--; newPose(); applyLang(); } };
@@ -1042,7 +1316,6 @@ function init() {
     if (e.key === 'r' || e.key === 'R') newPose();
   });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (!introOpen) drawIntro(); if (state.stage === 'shoot') renderPose(); }, 150); });
-  $('intro').onclick = openIntro; setTimeout(openIntro, 3000);
   applyLang(); show('setup');
 }
 // fonts first, so canvas text (strip) uses them
